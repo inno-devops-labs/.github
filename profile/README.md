@@ -3,14 +3,14 @@
   <img width="200" src="https://raw.githubusercontent.com/inno-devops-labs/.github/main/profile/logo.png" alt="Innopolis DevOps Labs" />
 </p>
 
-<h1 align="center">Innopolis DevOps & DevSecOps Courses</h1>
+<h1 align="center">Innopolis DevOps, DevSecOps & SRE Courses</h1>
 
 <p align="center">
-  <strong>Hands-on courses in DevOps, DevSecOps & Cloud Engineering</strong>
+  <strong>Hands-on courses in DevOps, DevSecOps, and Site Reliability Engineering</strong>
 </p>
 
 <p align="center">
-  <a href="#-courses"><img src="https://img.shields.io/badge/Courses-3-blue" alt="Courses"/></a>
+  <a href="#-courses"><img src="https://img.shields.io/badge/Courses-4-blue" alt="Courses"/></a>
   <img src="https://img.shields.io/badge/Focus-80%25%20Hands--On-success" alt="Hands-On"/>
   <img src="https://img.shields.io/badge/Open%20Source-Yes-orange" alt="Open Source"/>
 </p>
@@ -21,31 +21,39 @@
 
 ```mermaid
 graph LR
-    A[🏗️ DevOps<br/>Fundamentals] --> B[🔐 DevSecOps<br/>Security Integration]
-    A --> C[⚙️ Core Engineering<br/>Advanced Operations]
+    A[🏗️ DevOps<br/>Intro] --> B[🔐 DevSecOps<br/>Intro]
+    A --> C[📊 SRE<br/>Intro]
+    A --> D[⚙️ DevOps<br/>Core]
 
     style A fill:#e8f6f3,stroke:#1abc9c,stroke-width:3px,color:#2c3e50
     style B fill:#fdedec,stroke:#e74c3c,stroke-width:3px,color:#2c3e50
-    style C fill:#eaf2f8,stroke:#3498db,stroke-width:3px,color:#2c3e50
+    style C fill:#fff3cd,stroke:#f1c40f,stroke-width:3px,color:#2c3e50
+    style D fill:#eaf2f8,stroke:#3498db,stroke-width:3px,color:#2c3e50
 ```
 
-### 🏗️ DevOps Introduction
+### 🏗️ [DevOps Intro](https://github.com/inno-devops-labs/DevOps-Intro)
 
-**10 weeks** | 10 labs + 2 bonus
+**10 weeks** | 10 labs + 2 bonus | Elective
 
-Git, GitHub Actions, Docker, VirtualBox, GitOps, SRE, Cloud basics (AWS/GCP/Azure)
+Build **QuickNotes** end-to-end: Git internals, CI/CD with GitHub Actions, OS & networking, Vagrant VMs, Docker, Ansible, golden-signal monitoring, Trivy + ZAP scanning, free-tier cloud deployment (ghcr.io / Hugging Face Spaces / Cloudflare Tunnel). Bonus: Nix reproducible builds, WebAssembly containers on Spin.
 
-### 🔐 DevSecOps Introduction
+### 🔐 [DevSecOps Intro](https://github.com/inno-devops-labs/DevSecOps-Intro)
 
-**10 weeks** | 10 labs
+**10 weeks** | 10 labs + 2 bonus | Elective
 
-Secure SDLC, OWASP Top 10, SAST/DAST/SCA, Container security, Supply chain security (SBOM)
+Harden **OWASP Juice Shop**: threat modeling (STRIDE/Threagile), signed commits & secret scanning, SBOM/SCA, SAST + DAST, IaC security (Checkov/KICS), container & supply-chain hardening (Trivy, Cosign), runtime detection with Falco, vulnerability management in DefectDojo. Bonus: Nginx + WAF hardening, Kata Containers escape PoC.
 
-### ⚙️ Core DevOps Engineering
+### 📊 [SRE Intro](https://github.com/inno-devops-labs/SRE-Intro)
 
-**18 weeks** | 16 labs + 2 bonus
+**10 weeks** | 10 labs + 2 bonus | Elective
 
-Terraform, Ansible, Kubernetes, Helm, Vault, ArgoCD, Argo Rollouts, Prometheus, Grafana, Loki
+Operate **QuickTicket** microservices (FastAPI): SLO-driven observability with Prometheus / Grafana / Loki / Tempo, Kubernetes, GitOps with ArgoCD, alerting & incident response, progressive delivery with Argo Rollouts, chaos engineering, DB reliability. Bonus: advanced microservice patterns, Kubernetes resilience.
+
+### ⚙️ [DevOps Core](https://github.com/inno-devops-labs/DevOps-Core-Course)
+
+**16 weeks** | 18 labs | Bachelor + Master core
+
+Production-grade DevOps from Docker and CI/CD through Kubernetes on k3d, Helm, GitOps with ArgoCD, Argo Rollouts, observability (Prometheus/Grafana/Loki), Terraform + Pulumi, Ansible, OpenBao secrets, StatefulSets, Cloudflare Workers edge deployment, and Nix reproducible builds.
 
 ---
 
@@ -70,10 +78,10 @@ graph TB
     SEC --> S2[AppSec<br/>SAST/DAST/SCA]
     SEC --> S3[Supply Chain<br/>SBOM & Signing]
 
-    ROOT --> OPS[📊 Operations]
-    OPS --> O1[Monitoring<br/>Prometheus & Grafana]
-    OPS --> O2[GitOps<br/>ArgoCD]
-    OPS --> O3[SRE<br/>Reliability]
+    ROOT --> OPS[📊 Reliability]
+    OPS --> O1[Observability<br/>Prometheus & Grafana]
+    OPS --> O2[GitOps<br/>ArgoCD & Rollouts]
+    OPS --> O3[SRE<br/>SLOs & Incidents]
 
     classDef rootStyle fill:#1a1a1a,stroke:#ffffff,stroke-width:3px,color:#ffffff
     classDef trackStyle fill:#2c3e50,stroke:#3498db,stroke-width:2px,color:#ffffff
@@ -100,33 +108,39 @@ mindmap
     Development
       Git & GitHub
       Signed Commits
+      Vagrant
     CI/CD
       GitHub Actions
       ArgoCD
+      Argo Rollouts
     Infrastructure
       Terraform
-      Ansible
       Pulumi
+      Ansible
     Containers
       Docker
       Kubernetes
       Helm
+      k3d
     Security
-      SAST/DAST
-      Trivy & Snyk
-      Vault
-    Monitoring
+      Trivy
+      Cosign
+      Falco
+      DefectDojo
+      OpenBao
+    Observability
       Prometheus
       Grafana
       Loki
-    Cloud
-      AWS
-      GCP
-      Azure
-    Emerging
-      WebAssembly
-      IPFS
-      Decentralized Apps
+      Tempo
+    Edge & Cloud
+      ghcr.io
+      Hugging Face Spaces
+      Cloudflare Workers
+      Cloudflare Tunnel
+    Reproducibility
+      Nix
+      WebAssembly (Spin)
 ```
 
 ---
